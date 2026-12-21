@@ -37,7 +37,7 @@ async function pageCss(): Promise<string> {
         out.push(rule.cssText)
         continue
       }
-      if (!rule.style.getPropertyValue('font-family').match(/Chart (Sans|Script|Jazz)/)) continue
+      if (!rule.style.getPropertyValue('font-family').match(/Chart (Sans|Script|Jazz|Kalam|Gochi Hand|Patrick Hand|Architects Daughter|Permanent Marker|Oswald|Roboto Condensed)/)) continue
       let css = rule.cssText.replace(/font-display:\s*\w+/, 'font-display: block')
       for (const m of css.matchAll(/url\((['"]?)([^'")]+)\1\)/g)) css = css.replace(m[0], `url("${await dataUrl(new URL(m[2], base).href)}")`)
       out.push(css)

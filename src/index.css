@@ -42,6 +42,85 @@
   font-synthesis: none;
 }
 
+/* Pepirreal: more chord fonts to choose from (SIL OFL, Permanent Marker Apache 2.0; see src/fonts) */
+@font-face {
+  font-family: 'Chart Kalam';
+  font-style: normal;
+  font-display: swap;
+  src: url(./fonts/kalam.woff2) format('woff2');
+}
+:root[data-chord-font='kalam'] .chart,
+:root[data-chord-font='kalam'] .diagram-name {
+  --chord-font: 'Chart Kalam', 'Chart Sans', 'Arial Narrow', sans-serif;
+  font-synthesis: none;
+}
+@font-face {
+  font-family: 'Chart Gochi Hand';
+  font-style: normal;
+  font-display: swap;
+  src: url(./fonts/gochihand.woff2) format('woff2');
+}
+:root[data-chord-font='gochi'] .chart,
+:root[data-chord-font='gochi'] .diagram-name {
+  --chord-font: 'Chart Gochi Hand', 'Chart Sans', 'Arial Narrow', sans-serif;
+  font-synthesis: none;
+}
+@font-face {
+  font-family: 'Chart Patrick Hand';
+  font-style: normal;
+  font-display: swap;
+  src: url(./fonts/patrickhand.woff2) format('woff2');
+}
+:root[data-chord-font='patrick'] .chart,
+:root[data-chord-font='patrick'] .diagram-name {
+  --chord-font: 'Chart Patrick Hand', 'Chart Sans', 'Arial Narrow', sans-serif;
+  font-synthesis: none;
+}
+@font-face {
+  font-family: 'Chart Architects Daughter';
+  font-style: normal;
+  font-display: swap;
+  src: url(./fonts/architectsdaughter.woff2) format('woff2');
+}
+:root[data-chord-font='architect'] .chart,
+:root[data-chord-font='architect'] .diagram-name {
+  --chord-font: 'Chart Architects Daughter', 'Chart Sans', 'Arial Narrow', sans-serif;
+  font-synthesis: none;
+}
+@font-face {
+  font-family: 'Chart Permanent Marker';
+  font-style: normal;
+  font-display: swap;
+  src: url(./fonts/permanentmarker.woff2) format('woff2');
+}
+:root[data-chord-font='marker'] .chart,
+:root[data-chord-font='marker'] .diagram-name {
+  --chord-font: 'Chart Permanent Marker', 'Chart Sans', 'Arial Narrow', sans-serif;
+  font-synthesis: none;
+}
+@font-face {
+  font-family: 'Chart Oswald';
+  font-style: normal;
+  font-display: swap;
+  src: url(./fonts/oswald.woff2) format('woff2');
+}
+:root[data-chord-font='oswald'] .chart,
+:root[data-chord-font='oswald'] .diagram-name {
+  --chord-font: 'Chart Oswald', 'Chart Sans', 'Arial Narrow', sans-serif;
+  font-synthesis: none;
+}
+@font-face {
+  font-family: 'Chart Roboto Condensed';
+  font-style: normal;
+  font-display: swap;
+  src: url(./fonts/robotocondensed.woff2) format('woff2');
+}
+:root[data-chord-font='condensed'] .chart,
+:root[data-chord-font='condensed'] .diagram-name {
+  --chord-font: 'Chart Roboto Condensed', 'Chart Sans', 'Arial Narrow', sans-serif;
+  font-synthesis: none;
+}
+
 :root {
   /* the player pane: wide enough for instrument names and three-way switches (touch sizes need more) */
   --player-w: 340px;

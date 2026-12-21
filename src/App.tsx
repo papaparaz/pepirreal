@@ -2261,6 +2261,13 @@ function SettingsDialog({ prefs, onClose, onToast, onInstall }: { prefs: AppPref
             <option value="script">Handwritten (Petaluma Script)</option>
             <option value="jazz">Jazz (MuseJazz Text)</option>
             <option value="sans">Clean (Open Sans)</option>
+            <option value="kalam">Kalam (a mano, gruesa)</option>
+            <option value="gochi">Gochi Hand (a mano)</option>
+            <option value="patrick">Patrick Hand (a mano, limpia)</option>
+            <option value="architect">Architects Daughter (lápiz)</option>
+            <option value="marker">Permanent Marker (rotulador)</option>
+            <option value="oswald">Oswald (estrecha)</option>
+            <option value="condensed">Roboto Condensed (estrecha, negrita)</option>
           </select>
         </SetRow>
         <SetRow label="Chord symbols">

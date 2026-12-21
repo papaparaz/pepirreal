@@ -48,7 +48,7 @@ export interface AppPrefs {
   /** guitar diagrams as closed jazz shapes (shells, drop 2, drop 3) or open-position chords */
   guitarVoicings: GuitarVoicings
   /** Pepirreal: font of the chord symbols */
-  chordFont: 'sans' | 'script' | 'jazz'
+  chordFont: 'sans' | 'script' | 'jazz' | 'kalam' | 'gochi' | 'patrick' | 'architect' | 'marker' | 'oswald' | 'condensed'
   /** Pepirreal: style, tempo, choruses and key for every song at once */
   global: GlobalSongSettings
   /** settings format: 2 = recorded sticks are the default clicks */
@@ -259,7 +259,7 @@ export function mergePrefs(saved: SavedPrefs | undefined): AppPrefs {
   if (typeof merged.diagramsFloating !== 'boolean') merged.diagramsFloating = DEFAULT_PREFS.diagramsFloating
   if (typeof merged.leftHanded !== 'boolean') merged.leftHanded = DEFAULT_PREFS.leftHanded
   if (merged.guitarVoicings !== 'jazz' && merged.guitarVoicings !== 'open') merged.guitarVoicings = DEFAULT_PREFS.guitarVoicings
-  if (!['sans', 'script', 'jazz'].includes(merged.chordFont)) merged.chordFont = DEFAULT_PREFS.chordFont
+  if (!['sans', 'script', 'jazz', 'kalam', 'gochi', 'patrick', 'architect', 'marker', 'oswald', 'condensed'].includes(merged.chordFont)) merged.chordFont = DEFAULT_PREFS.chordFont
   merged.global = mergeGlobal(merged.global)
   return merged
 }
