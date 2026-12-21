@@ -34,6 +34,7 @@ import { loadPrintOptions, savePrintOptions, type PrintOptions } from './lib/pri
 import { appUrl, type PepirrealWindow } from './lib/nativeLinks'
 import { loadMelody, saveMelody, savedMelody, useMelodies } from './lib/melodyStore'
 import { readScoreFile } from './lib/musicxml'
+import { RealBookView } from './components/RealBookView'
 import { DEFAULT_GLOBAL, isGlobalActive, songSettings } from './lib/songSettings'
 import { STYLES } from './audio/styles'
 import { encodeLink, findLinks, newId, parseLink, parseLinks, type ParsedLink, type Song } from './lib/ireal'
@@ -147,6 +148,7 @@ const OLD_BUILTIN: [name: string, now: string | null][] = [
 const HarmonyLab=lazy(()=>import('./components/HarmonyLab').then(m=>({default:m.HarmonyLab})))
 const GuitarTrainer=lazy(()=>import('./components/GuitarTrainer').then(m=>({default:m.GuitarTrainer})))
 const MelodyView=lazy(()=>import('./components/MelodyView').then(m=>({default:m.MelodyView})))
+const RealBooksSettings=lazy(()=>import('./components/RealBookView').then(m=>({default:m.RealBooksSettings})))
 const LeadSheet=lazy(()=>import('./components/MelodyView').then(m=>({default:m.LeadSheet})))
 const SheetMusic=lazy(()=>import('./components/SheetMusic').then(m=>({default:m.SheetMusic})))
 
@@ -1762,28 +1764,37 @@ export default function App() {
             }}
             onTouchCancel={() => (swipe.current = null)}
           >
-            <ChartView
-              song={song}
-              transpose={shownTranspose}
-              notation={prefs.notation}
-              showAlt={prefs.showAlt}
-              spelling={prefs.spelling}
-              names={prefs.chordNames}
-              memorizeChorus={prefs.memorize && visual && visual.measure >= 0 ? visual.chorus : null}
-              memorizeRange={visual?.loop ? selection : null}
-              activeCell={visual?.cell ?? null}
-              activeMeasure={activeMeasure}
-              onCellTap={onCellTap}
-              selection={selection}
-              onSelect={onSelect}
-              onClearSelection={onClearSelection}
-              styleLabel={styleLabel}
-            />
-            {song && savedMelody(song.id) && (
-              <Suspense fallback={null}>
-                <LeadSheet song={song} measures={measures} shownTranspose={shownTranspose} playingBar={ps.playing && player.song?.id === song.id ? visual?.bar ?? null : null} onEdit={() => setDialog('melody')} />
-              </Suspense>
-            )}
+              <RealBookView
+                song={song}
+                writtenShift={writtenShift}
+                originalKey={(visual ? visual.transpose : settings.transpose) === 0}
+                showBook={prefs.showRealBook}
+                onShowBook={(on) => setPrefs((p) => ({ ...p, showRealBook: on }))}
+                chart={<>
+                <ChartView
+                  song={song}
+                  transpose={shownTranspose}
+                  notation={prefs.notation}
+                  showAlt={prefs.showAlt}
+                  spelling={prefs.spelling}
+                  names={prefs.chordNames}
+                  memorizeChorus={prefs.memorize && visual && visual.measure >= 0 ? visual.chorus : null}
+                  memorizeRange={visual?.loop ? selection : null}
+                  activeCell={visual?.cell ?? null}
+                  activeMeasure={activeMeasure}
+                  onCellTap={onCellTap}
+                  selection={selection}
+                  onSelect={onSelect}
+                  onClearSelection={onClearSelection}
+                  styleLabel={styleLabel}
+                />
+                {song && savedMelody(song.id) && (
+                  <Suspense fallback={null}>
+                    <LeadSheet song={song} measures={measures} shownTranspose={shownTranspose} playingBar={ps.playing && player.song?.id === song.id ? visual?.bar ?? null : null} onEdit={() => setDialog('melody')} />
+                  </Suspense>
+                )}
+                </>}
+              />
             {diagramKind && !prefs.diagramsFloating && diagrams}
           </div>
           {diagramKind && prefs.diagramsFloating && (
@@ -2317,6 +2328,12 @@ function SettingsDialog({ prefs, onClose, onToast, onInstall }: { prefs: AppPref
         </label>
       </div>
       <GlobalSongSettingsGroup prefs={prefs} onToast={onToast} />
+      <h4 className="set-title">Real Books</h4>
+      <div className="set-group">
+        <Suspense fallback={null}>
+          <RealBooksSettings />
+        </Suspense>
+      </div>
       <AccountSettings onToast={onToast} />
       <h4 className="set-title">More</h4>
       <div className="set-group">

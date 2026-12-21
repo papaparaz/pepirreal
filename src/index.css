@@ -4482,3 +4482,20 @@ button.set-row:active {
 .lead-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 4px 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
 .lead-sheet .melody-score { padding: 4px 0; }
 @media print { .lead-sheet-head { display: none; } }
+/* Pepirreal: pages from the user's Real Books */
+.realbook-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 10px; }
+.realbook-bar .seg { display: inline-flex; border: 1px solid var(--border, #444); border-radius: 8px; overflow: hidden; }
+.realbook-bar .seg button { background: none; border: 0; color: inherit; padding: 6px 14px; font: inherit; cursor: pointer; }
+.realbook-bar .seg button.on { background: var(--accent, #0a84ff); color: #fff; }
+.realbook-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 8px; }
+.realbook-tools select { font-size: 15px; max-width: 100%; }
+.realbook-title { font-weight: 600; }
+.realbook-turn { display: inline-flex; align-items: center; gap: 8px; }
+.realbook-page { background: #fff; border-radius: 6px; overflow: hidden; }
+.realbook-page canvas { display: block; width: 100%; height: auto; }
+.realbook-settings { display: flex; flex-direction: column; gap: 10px; padding: 10px 12px; }
+.realbook-settings p { margin: 0; }
+.realbook-file { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.realbook-file-name { display: flex; flex-direction: column; flex: 1 1 180px; min-width: 0; }
+.realbook-file-name strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.realbook-file select { flex: 1 1 220px; min-width: 0; font-size: 15px; }

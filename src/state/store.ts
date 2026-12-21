@@ -48,6 +48,8 @@ export interface AppPrefs {
   /** guitar diagrams as closed jazz shapes (shells, drop 2, drop 3) or open-position chords */
   guitarVoicings: GuitarVoicings
   /** Pepirreal: font of the chord symbols */
+  /** Pepirreal: show the user's Real Book page instead of the chart when the song is in its original key */
+  showRealBook: boolean
   chordFont: 'sans' | 'script' | 'jazz' | 'kalam' | 'gochi' | 'patrick' | 'architect' | 'marker' | 'oswald' | 'condensed'
   /** Pepirreal: style, tempo, choruses and key for every song at once */
   global: GlobalSongSettings
@@ -91,6 +93,7 @@ const DEFAULT_PREFS: AppPrefs = {
   instrument: 'C',
   leftHanded: false,
   guitarVoicings: 'jazz',
+  showRealBook: true,
   chordFont: 'sans',
   global: DEFAULT_GLOBAL,
   version: 4,
@@ -262,6 +265,7 @@ export function mergePrefs(saved: SavedPrefs | undefined): AppPrefs {
   if (typeof merged.leftHanded !== 'boolean') merged.leftHanded = DEFAULT_PREFS.leftHanded
   if (merged.guitarVoicings !== 'jazz' && merged.guitarVoicings !== 'open') merged.guitarVoicings = DEFAULT_PREFS.guitarVoicings
   if (oldFontDefault) merged.chordFont = 'sans'
+  if (typeof merged.showRealBook !== 'boolean') merged.showRealBook = DEFAULT_PREFS.showRealBook
   if (!['sans', 'script', 'jazz', 'kalam', 'gochi', 'patrick', 'architect', 'marker', 'oswald', 'condensed'].includes(merged.chordFont)) merged.chordFont = DEFAULT_PREFS.chordFont
   merged.global = mergeGlobal(merged.global)
   return merged

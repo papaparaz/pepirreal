@@ -89,3 +89,8 @@ cifrados viene de las listas que la comunidad comparte en el foro de iReal Pro (
 - La web está en https://papaparaz.github.io/pepirreal/ (repositorio papaparaz/pepirreal: código en main, web compilada en gh-pages). La dirección antigua /matriculas/pepirreal/ redirige aquí.
 - Para publicar: `VITE_PUBLIC_URL=https://papaparaz.github.io/pepirreal/ bun run build` y subir dist/ (con un .nojekyll) a la rama gh-pages.
 - La melodía de un tema (MusicXML o .mxl) se ve escrita debajo del cifrado, con los acordes encima, y se transporta con el tono. No suena salvo que se active en "Melody plays". Se añade arrastrando el archivo encima del tema abierto o desde Practice > Melody.
+
+## Real Books (21 dic 2026)
+- Ajustes > Real Books: se añaden los PDF propios (se quedan en el dispositivo, IndexedDB 'pepirreal.books'). Cuando el tema está en su tono original (y el libro es del tono del instrumento: C, B♭ o E♭) se ve la página del libro en vez del cifrado; botones Real Book / Cifrado.
+- Índice de páginas (solo títulos y números) en public/data/realbooks.json, generado con `bun scripts/build-realbooks.ts <real-books-master-index> <real_book_finder>` a partir de github.com/Rafael-Bira/real-books-master-index y github.com/dPenedo/real_book_finder (edición antigua de los vol. 1-3).
+- Si un PDF es de otra edición, se pasa de página hasta el tema y se pulsa «Es esta página»: la primera vez ajusta el desfase de todo el libro; después fija solo ese tema.
