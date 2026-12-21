@@ -84,3 +84,8 @@ cifrados viene de las listas que la comunidad comparte en el foro de iReal Pro (
 - Traducir la interfaz al español.
 - Icono y colores propios.
 - Ajustes globales por estilo (por ejemplo, todas las bossas a un tempo y todas las baladas a otro).
+
+## Dirección y melodía (21 dic 2026)
+- La web está en https://papaparaz.github.io/pepirreal/ (repositorio papaparaz/pepirreal: código en main, web compilada en gh-pages). La dirección antigua /matriculas/pepirreal/ redirige aquí.
+- Para publicar: `VITE_PUBLIC_URL=https://papaparaz.github.io/pepirreal/ bun run build` y subir dist/ (con un .nojekyll) a la rama gh-pages.
+- La melodía de un tema (MusicXML o .mxl) se ve escrita debajo del cifrado, con los acordes encima, y se transporta con el tono. No suena salvo que se active en "Melody plays". Se añade arrastrando el archivo encima del tema abierto o desde Practice > Melody.

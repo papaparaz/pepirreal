@@ -4,7 +4,7 @@ Pepirreal es una app para tocar con la banda (play along) sobre estándares, al 
 unos 28.000 cifrados ordenados por categorías, banda con piano, contrabajo y batería, cambio de tono
 y tempo para todas las canciones a la vez, importación de listas `irealb://` y melodía desde MusicXML.
 
-Puedes probarla ya en el navegador del móvil o del PC: https://papaparaz.github.io/matriculas/pepirreal/
+Puedes probarla ya en el navegador del móvil o del PC: https://papaparaz.github.io/pepirreal/
 
 ## 1. Lo que necesitas en Windows
 
