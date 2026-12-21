@@ -1,0 +1,30 @@
+.gt { display: grid; gap: 12px; color: var(--text); font-variant-numeric: tabular-nums }
+.gt-row, .gt label { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: space-between }
+.gt label { min-height: 32px }
+.gt input { margin: 0; accent-color: var(--accent) }
+.gt input[type=range] { width: clamp(72px, 22vw, 130px) }
+.gt select { padding: 7px; border-radius: 7px; border: 1px solid var(--line); background: var(--control) }
+.gt-now { border-top: 1px solid var(--line); padding-top: 12px; color: var(--muted) }
+.gt-now button, .gt-board > button:not(.btn) { border: none; background: none; padding: 0; text-align: right }
+.gt strong { display: block; color: var(--text); font: 650 30px/1.3 var(--chord-font); font-stretch: condensed }
+.gt-now button strong { font-size: 22px; color: var(--icon) }
+.gt-board { display: flex; justify-content: center; align-items: center; height: 236px; color: var(--muted) }
+.gt-board > button:not(.btn) { display: grid; grid-template-rows: 21px 194px 21px; flex: 1; max-width: 52px; text-align: center; height: 100%; color: var(--text); font-weight: 500 }
+.gt-board button:disabled { cursor: default; color: var(--muted) }
+.gt-board button div { position: relative; margin: 7px 0; background: linear-gradient(var(--icon),var(--icon)) center / 1px 100% no-repeat }
+.gt-board div span { height: 36px; display: grid; place-items: center }
+.gt-board > div { padding-right: 8px; align-self: center }
+.gt-board button div span { border-top: 1px solid var(--track) }
+.gt-board button div span:last-child { border-bottom: 1px solid var(--track) }
+.gt-board b { background: var(--text); color: var(--bg); width: 29px; line-height: 29px; border-radius: 50% }
+.gt-board b.gt-same { background: var(--accent); color: white }
+.gt-board button:active b { transform: scale(.87) }
+.gt small { text-align: center; color: var(--muted); font-size: 12px }
+.gt-actions button { flex: 1 }
+
+.gt-mark { line-height: 21px; font-size: 13px }
+.gt-colors { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--muted) }
+.gt-colors span:first-child { margin-right: 4px }
+.gt-colors button { background: var(--control); border: 0; border-radius: 8px; color: var(--text); min-height: 36px; padding: 4px; flex: 1; font: 600 18px var(--chord-font) }
+.gt-colors button[aria-pressed=true] { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); box-shadow: inset 0 0 0 1px var(--accent) }
+@media (max-width: 450px) { .gt { gap: 8px } .gt select { font-size: 14px } .gt label { font-size: 13px } }

@@ -1,0 +1,16 @@
+.harmony-lab { padding: 14px; container-type: inline-size; line-height: 1.45; }
+.harmony-lab button { border: 0; border-radius: 6px; background: var(--control); padding: 7px 12px; }
+.harmony-lab button:hover { background: var(--control-hover); }
+.hl-tones { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.hl-header { margin: 0 0 8px; color: var(--muted); }
+.hl-header strong { color: var(--text); }
+.hl-row { border-top: 1px solid var(--line); }
+.harmony-lab .hl-passage { display: grid; width: 100%; grid-template-columns: 48px auto 1fr; gap: 4px 10px; align-items: baseline; background: transparent; padding: 11px 6px; text-align: left; }
+.hl-passage span:first-child, .hl-study > span { color: var(--muted); font-size: 12px; }
+.hl-passage span:last-child, .hl-tones { font: 16px/1.35 var(--chord-font); text-align: right; overflow-wrap: anywhere; }
+.hl-passage[aria-expanded=true] { background: var(--accent-soft); }
+.hl-study { padding: 10px 6px 14px; }
+.hl-tones { text-align: left; gap: 12px 24px; margin: 6px 0 12px; }
+@container (max-width: 470px) {
+  .hl-passage strong, .hl-passage span:last-child { grid-column: 2/-1; text-align: left; }
+}

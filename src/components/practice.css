@@ -1,0 +1,114 @@
+.quick-start { width:min(500px,92%); margin:auto; padding:24px 12px }
+.quick-start button,.practice-choices button,.practice-footer button,.tools-open,.tap-tempo,.stage button {border:none;background:none;padding:0;color:inherit}
+.quick-start header,.quick-actions,.practice-footer,.quick-songs>div,.practice-choices>button {display:flex;align-items:center;gap:14px}
+.quick-start h2 {margin:0 auto 0 0;font-size:26px;letter-spacing:-.7px}
+.quick-actions,.quick-start header button,.tools-open,.practice-footer {font-size:14px;font-weight:550;color:var(--text)}
+.quick-songs {margin:20px auto 10px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.quick-songs>div {padding:10px 18px;gap:14px}
+.quick-songs>div+div {border-top:1px solid var(--line)}
+.quick-songs>div:hover,.practice-choices>button:hover {background:var(--row-hover)}
+.quick-start .qs-play {border-radius:50%;background:#1671d2;color:white;width:38px;height:38px;display:grid;place-items:center;flex-shrink:0}
+.quick-songs .qs-title {text-align:left;flex:1;padding-block:6px;min-width:0;font-size:16px}
+.quick-songs strong,.quick-songs small {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.quick-songs small,.practice-choices small {display:block;color:var(--muted);font-size:13px;font-weight:400;margin-top:3px}
+.quick-actions {flex-wrap:wrap;gap:0 16px}
+.quick-actions button,.quick-start header button,.practice-footer a {line-height:36px;text-decoration:none}
+.quick-actions button:hover,.practice-footer a:hover,.quick-start header button:hover,.tools-open:hover {color:var(--accent)}
+.practice-footer {margin-left:auto;color:var(--muted);font-size:13px}
+.practice-footer a {color:inherit}
+.practice-choices>button {padding-block:11px;width:100%;font-size:16px;text-align:left;justify-content:space-between;font-weight:550;border-bottom:1px solid var(--line)}
+.practice-choices .practice-footer {margin-top:8px;justify-content:space-between}
+.band-preset>div {display:flex;flex-wrap:wrap;gap:7px}
+.band-preset>div button {border:1px solid var(--line);border-radius:9px;min-height:42px;padding:8px 12px;background:var(--bg3);font-size:15px}
+.band-preset button[aria-pressed=true] {border-color:var(--accent);background:var(--accent-soft)}
+.band-preset p {font-size:14px;line-height:1.55}
+.tools-open {padding:0 8px;min-height:36px;letter-spacing:-.15px}
+.tap-tempo {touch-action:manipulation;min-height:22px;margin:-4px 0;padding-inline:5px;color:var(--text);font-weight:550}
+.tap-tempo:active {color:var(--accent)}
+.app.narrow .library > .brand,.app.narrow .chart-toolbar {padding-top:calc(10px + env(safe-area-inset-top,0px));flex-shrink:0;background:var(--bg)}
+.app.narrow .quick-start {width:100%;padding:0 16px 8px;margin:0;font-size:14px}
+.app.narrow .quick-start h2 {font-size:17px;letter-spacing:-.25px}
+.app.narrow .quick-start header button {font-size:13px}
+.app.narrow .quick-songs {margin:0;display:flex;overflow:auto;scrollbar-width:none;scroll-snap-type:x proximity;border:none;background:none;border-radius:0;gap:8px}
+.app.narrow .quick-songs>div {background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:4px 12px 4px 9px;gap:8px;flex:1 0 210px;scroll-snap-align:start}
+.app.narrow .quick-actions {gap:0 12px;font-size:13px}
+.app.narrow .quick-songs .qs-title {font-size:14px}
+.app.narrow .quick-songs small {font-size:12px}
+@media (max-width:380px){.chart-toolbar .tool-group>[aria-label="Memorize mode"]{display:none}.tools-open{padding-inline:3px}}
+@media (max-height:590px){.app.narrow .quick-start{display:none}.chart-pane.empty{overflow:auto}}
+@media (display-mode:standalone) and (max-width:899px){.app.narrow .library > .brand{display:none}.app.narrow .library > .brand + .topbar{padding-top:calc(14px + env(safe-area-inset-top,0px));flex-shrink:0}}
+.sheet-backdrop:has(.stage) {padding:0}
+.sheet:has(.stage)::before {display:none}
+.sheet:has(.stage) {width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.sheet:has(.stage) .sheet-body {flex:1;padding:0;display:flex;min-height:0}
+.sheet:has(.stage) .sheet-head h3 {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage {display:flex;flex-direction:column;min-width:0;width:100%;height:100%}
+.stage header,.stage footer {display:flex;align-items:center;gap:12px;padding:6px 12px}
+.stage header select {flex:1;min-width:0;background:var(--bg3);border:0;border-radius:9px;padding:9px;font-size:17px;font-weight:600}
+.stage header button {font-weight:550;font-size:15px;min-height:42px}
+.stage-meta {display:flex;align-items:baseline;gap:12px;min-width:0;font-size:14px;color:var(--muted)}
+.stage-meta span {overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:23vw}
+.stage-meta strong {font-weight:500;white-space:nowrap;color:var(--text)}
+@media (max-width:760px) and (min-height:421px) {
+  .stage header {flex-wrap:wrap;gap:6px 12px}
+  .stage-meta {order:1;width:100%;justify-content:space-between;font-size:13px}
+  .stage-meta span {max-width:none}
+}
+@media (max-height:420px) {
+  .stage-meta span {display:none}
+  .stage-meta {font-size:12px}
+  .stage header {padding-block:2px}
+}
+.stage footer button {height:58px;background:var(--bg3);border-radius:12px;flex:1;font-size:17px;font-weight:600}
+.stage footer {padding:10px;gap:8px}
+.stage footer button:disabled {opacity:.38}
+.stage footer .stage-play {background:#1468c1;color:white}
+.sheet:has(.music-tool) {width:min(980px,100%);max-height:94dvh}
+.sheet:has(.music-tool) .sheet-body {min-height:0}
+.sheet:has(.stage) .sheet-head {flex-shrink:0}
+.band-preset h4 {margin:16px 0 9px}
+.band-preset h4:first-child{margin-top:0}
+.band-preset .btn.big{display:block;width:100%;margin-top:12px}
+.band-preset .btn.big:disabled{opacity:.52}
+.band-preset .muted{margin:14px 0 8px}
+.tap-tempo {white-space:nowrap;font-size:12px;color:var(--muted);padding:4px 10px}
+.app.narrow .chart-toolbar .tools-open{padding-inline:6px}
+.app.narrow .quick-start .quick-actions{padding-top:2px}
+.sheet:has(.stage) .sheet-body {min-height:0;overflow:hidden}
+/* The stage has its own footer, not the floating transport of the library chart.
+   The song and composer are already in the selector row above the music. */
+.stage-score {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  container-type: size;
+  margin: 0 10px;
+  background: var(--paper);
+  border-radius: 6px;
+}
+.stage-score .chart-head { display: none; }
+.stage-score .chart {
+  /* Match the grid's 1.72-cell row, 0.8 gap and 1.25 total vertical padding.
+     Scroll long charts rather than shrinking the chords below reading size. */
+  --wcell: calc(100cqw / 17.5);
+  --hcell: calc((100cqh - 2px) / (var(--rows) * 2.52 + var(--extra) + 1.25));
+  --cell: min(var(--wcell), max(24px, var(--hcell)));
+  width: 100%;
+  min-height: 100cqh;
+  display: flex;
+  flex-direction: column;
+}
+.stage-score .grid { flex: 1; justify-content: space-around; }
+.stage header,.stage footer {flex-shrink:0}
+@media (max-height:420px) { .stage footer {padding:4px} .stage footer button {height:44px} .sheet:has(.stage) .sheet-head {min-height:38px;padding-block:2px} }
+
+.changelog section + section { margin-top: 21px; padding-top: 17px; border-top: 1px solid var(--line) }
+.changelog h4 { margin: 0 0 12px; color: var(--accent); font-size: 15px; font-weight: 600 }
+.changelog ul { list-style: none; padding: 0; margin: 0 }
+.changelog li { line-height: 1.48; font-size: 15px; color: var(--muted) }
+.changelog li + li { margin-top: 13px }
+.changelog strong { display: block; color: var(--text); font-weight: 600 }
+@container (max-width: 340px) {
+  .chart-toolbar .btn-icon { max-width: 36px }
+  .app.narrow .chart-toolbar .tools-open { padding-inline: 3px }
+}
