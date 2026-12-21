@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f6aa8"/>
+      <stop offset="1" stop-color="#1b4a86"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fe0ff"/>
+      <stop offset="1" stop-color="#55c8f2"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <path d="M 113.1 338.5 A 165 165 0 1 1 173.5 398.9" fill="none" stroke="url(#ink)" stroke-width="20" stroke-linecap="round"/>
+  <!-- an upside-down flat leaning over: its stem and bowl make a P that breaks out of the ring -->
+  <g fill="url(#ink)" transform="rotate(35 256 256)">
+    <rect x="212" y="130" width="28" height="318" rx="14"/>
+    <path fill-rule="evenodd" d="M226 130 C 310 130, 370 166, 366 224 C 362 270, 302 296, 236 318 L 236 282 C 290 262, 318 244, 318 216 C 318 184, 278 164, 236 168 Z"/>
+  </g>
+</svg>

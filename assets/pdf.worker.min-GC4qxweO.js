@@ -1,0 +1,1 @@
+import{St as e}from"./index-BSseve4j.js";var t=e({default:()=>n}),n=new URL(`pdf.worker.min-B5Yc7dP4.mjs`,import.meta.url).href;export{t as n,n as t};
