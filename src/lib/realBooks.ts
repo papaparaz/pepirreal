@@ -164,6 +164,8 @@ export async function addBook(file: File): Promise<BookFile> {
   const ib = books.find((b) => b.id === book)
   const f: BookFile = { id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`, name: file.name, book, pages, offset: ib?.offset ?? 0, checked: false, added: Date.now() }
   await set(f.id, buf, data())
+  // ask the browser to keep the books (Safari may otherwise clear site data of an unused web app)
+  void navigator.storage?.persist?.().catch(() => false)
   files = [...(files ?? []), f]
   await saveMeta()
   return f
