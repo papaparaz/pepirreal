@@ -80,7 +80,8 @@ describe('click settings', () => {
     expect(saved('woodblock', 'hat')).toMatchObject({ click1: 'sticks', click2: 'hat' })
   })
   test('migrated settings are marked', () => {
-    expect(mergePrefs({}).version).toBe(3)
+    expect(mergePrefs({}).version).toBe(4)
+    expect(mergePrefs({ version: 3, chordFont: 'script' }).chordFont).toBe('sans')
     expect(mergePrefs({ version: 2, play: { melody: 'head' } }).play.melody).toBe('off')
     expect(mergePrefs(undefined).play.click1).toBe('sticks')
   })

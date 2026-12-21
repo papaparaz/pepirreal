@@ -91,9 +91,9 @@ const DEFAULT_PREFS: AppPrefs = {
   instrument: 'C',
   leftHanded: false,
   guitarVoicings: 'jazz',
-  chordFont: 'script',
+  chordFont: 'sans',
   global: DEFAULT_GLOBAL,
-  version: 3,
+  version: 4,
 }
 
 const EMPTY_USER: UserData = {
@@ -245,6 +245,8 @@ export function mergePrefs(saved: SavedPrefs | undefined): AppPrefs {
   if (!['head', 'always', 'off'].includes(play.melody)) play.melody = DEFAULT_SETTINGS.melody
   // the melody is now read under the chart and plays only when asked for
   if (prefs && (prefs.version ?? 1) < 3) play.melody = 'off'
+  // Pepe chose the clean font for the chords: the old handwritten default changes with it
+  const oldFontDefault = !!prefs && (prefs.version ?? 1) < 4 && prefs.chordFont === 'script'
   if (!['sparse', 'normal', 'busy', 'long'].includes(play.comping)) play.comping = DEFAULT_SETTINGS.comping
   // "speed up each chorus" from before the tempo could also slow down: a step set means speed up
   if (!['up', 'down', 'updown'].includes(play.practiceTempoMode)) play.practiceTempoMode = 'up'
@@ -259,6 +261,7 @@ export function mergePrefs(saved: SavedPrefs | undefined): AppPrefs {
   if (typeof merged.diagramsFloating !== 'boolean') merged.diagramsFloating = DEFAULT_PREFS.diagramsFloating
   if (typeof merged.leftHanded !== 'boolean') merged.leftHanded = DEFAULT_PREFS.leftHanded
   if (merged.guitarVoicings !== 'jazz' && merged.guitarVoicings !== 'open') merged.guitarVoicings = DEFAULT_PREFS.guitarVoicings
+  if (oldFontDefault) merged.chordFont = 'sans'
   if (!['sans', 'script', 'jazz', 'kalam', 'gochi', 'patrick', 'architect', 'marker', 'oswald', 'condensed'].includes(merged.chordFont)) merged.chordFont = DEFAULT_PREFS.chordFont
   merged.global = mergeGlobal(merged.global)
   return merged
